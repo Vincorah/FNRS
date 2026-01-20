@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeonFit | Future of Fitness</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="container hero-content">
+            <h1>EVOLVE YOUR BODY</h1>
+            <p>Advanced AI-driven nutrition and workout plans tailored to your genetic potential.</p>
+            <button class="btn" onclick="startOnboarding()">Get Started</button>
+        </div>
+    </section>
+    <!-- Onboarding Section -->
+    <section id="onboarding" class="onboarding">
+        <div class="container">
+            <div class="form-card">
+                <h2 style="text-align: center; margin-bottom: 2rem;">Setup Profile</h2>
+                <form id="profileForm" onsubmit="generatePlan(event)">
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" id="age" class="form-control" required min="16" max="99">
+                    </div>
+                    <div class="form-group">
+                        <label>Height (cm)</label>
+                        <input type="number" id="height" class="form-control" required min="100" max="250">
+                    </div>
+                    <div class="form-group">
+                        <label>Weight (kg)</label>
+                        <input type="number" id="weight" class="form-control" required min="30" max="300">
+                    </div>
+                    <div class="form-group">
+                        <label>Primary Goal</label>
+                        <select id="goal" class="form-control">
+                            <option value="lose">Weight Loss</option>
+                            <option value="maintain">Maintain</option>
+                            <option value="gain">Muscle Gain</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Generate Protocol</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="dashboard">
+        <div class="container">
+            <h2 class="section-title">Your <span>Protocol</span></h2>
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-value" id="calDisplay">2400</span>
+                    <span class="stat-label">Daily Calories</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="bmiDisplay" style="color: #fff">24.5</span>
+                    <span class="stat-label">BMI</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="proteinDisplay" style="color: var(--primary)">180g</span>
+                    <span class="stat-label">Protein</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="carbsDisplay" style="color: var(--secondary)">250g</span>
+                    <span class="stat-label">Carbs</span>
+                </div>
+                <!-- Fat -->
+                <div class="stat-card">
+                    <span class="stat-value" id="fatDisplay" style="color: #ff0055">65g</span>
+                    <span class="stat-label">Fats</span>
+                </div>
+            </div>
+            <div class="plan-grid">
+                <!-- Workout -->
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <h3>Today's Training: Push Day</h3>
+                    </div>
+                    <div class="plan-body" id="workoutList">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+                <!-- Nutrition -->
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <h3>Recommended Macros</h3>
+                    </div>
+                    <div class="plan-body" id="mealList">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 3rem;">
+                <button class="btn" onclick="resetApp()"
+                    style="background: transparent; border: 1px solid var(--primary); color: var(--primary);">Reset
+                    Profile</button>
+            </div>
+        </div>
+    </section>
+    <script src="script.js"></script>
+</body>
+</html>
